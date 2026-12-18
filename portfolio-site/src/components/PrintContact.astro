@@ -4,7 +4,7 @@ const { email, location } = site.contact;
 const { github, linkedin } = site.social;
 ---
 
-<div class="hidden print:block text-center text-[10pt] mt-1 text-[--color-ink]">
+<div class="hidden print:block text-center text-[10pt] mt-1 text-ink">
   <span>{email}</span>
   <span aria-hidden="true"> · </span>
   {/* Text comes from .print-phone::after in global.css, not from here. */}
@@ -15,7 +15,7 @@ const { github, linkedin } = site.social;
   <span>ernestbaker.me</span>
 </div>
 
-<div class="hidden print:block text-center text-[9pt] mt-0.5 text-[--color-ink-muted]">
+<div class="hidden print:block text-center text-[9pt] mt-0.5 text-ink-muted">
   <span>{github.replace('https://', '')}</span>
   <span aria-hidden="true"> · </span>
   <span>{linkedin.replace('https://www.', '')}</span>
