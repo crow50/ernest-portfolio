@@ -25,5 +25,5 @@ export const site = {
   },
 } as const;
 
-/** Where the shell lives. Referenced by robots.txt, _headers, and hello.js. */
+/** Where the shell lives. Referenced by robots.txt, _headers, and public/hello.js. */
 export const SHELL_PATH = '/dev';

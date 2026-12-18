@@ -64,4 +64,39 @@ const associations = defineCollection({
   }),
 });
 
-export const collections = { experience, education, projects, skills, associations };
+/**
+ * Notes shown in the /dev shell. The .md body is the content and the filename
+ * is the slug. Files starting with `_` are ignored, which is how _template.md
+ * lives here without becoming a note. See that file for how to add one.
+ */
+const noteFiles = glob({ base: './src/content/notes', pattern: ['**/*.md', '!**/_*.md'] });
+
+const notes = defineCollection({
+  loader: {
+    ...noteFiles,
+    // The glob loader warns on every build while the folder has no notes yet.
+    // Drop only that message; every other warning passes through.
+    load: (ctx) =>
+      noteFiles.load({
+        ...ctx,
+        logger: new Proxy(ctx.logger, {
+          get(target, key) {
+            if (key === 'warn') {
+              return (msg: string) => {
+                if (!msg.startsWith('No files found')) target.warn(msg);
+              };
+            }
+            const value = Reflect.get(target, key);
+            return typeof value === 'function' ? value.bind(target) : value;
+          },
+        }),
+      }),
+  },
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    summary: z.string().optional(),
+  }),
+});
+
+export const collections = { experience, education, projects, skills, associations, notes };
