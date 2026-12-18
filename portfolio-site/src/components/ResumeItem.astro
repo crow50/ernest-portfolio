@@ -19,7 +19,7 @@ const { title, url, meta, expandUrlInPrint = false } = Astro.props;
       url ? (
         <a
           href={url}
-          class="text-[--color-ink] underline decoration-[--color-rule] underline-offset-4 hover:decoration-[--color-accent]"
+          class="text-ink underline decoration-rule underline-offset-4 hover:decoration-accent"
         >
           {title}
         </a>
@@ -31,7 +31,7 @@ const { title, url, meta, expandUrlInPrint = false } = Astro.props;
 
   {
     meta && (
-      <p class="text-[--color-ink-muted] text-base mt-1 mb-0 print:text-[9.5pt] print:italic">
+      <p class="text-ink-muted text-base mt-1 mb-0 print:text-[9.5pt] print:italic">
         {meta}
       </p>
     )

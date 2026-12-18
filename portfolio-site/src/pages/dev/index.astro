@@ -1,0 +1,76 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site, SHELL_PATH } from '../../data/site';
+import { getNotes } from '../../data/notes';
+
+const notes = await getNotes();
+const rendered = await Promise.all(
+  notes.map(async (n) => ({ ...n, Content: (await render(n)).Content })),
+);
+---
+
+<BaseLayout
+  title={`Shell | ${site.name}`}
+  description="A small terminal with notes on how this site is built."
+  noindex
+  hello
+>
+  <main class="mx-auto max-w-[46rem] px-6 py-10">
+    <h1 class="sr-only">Shell</h1>
+
+    <!-- Without JavaScript this list is the whole page. The script hides it. -->
+    <section id="plain">
+      <h2 class="font-sans font-bold text-2xl m-0 mb-4">Notes</h2>
+      {notes.length === 0 && <p class="m-0 text-ink-muted">Nothing here yet.</p>}
+      <ul class="resume-list">
+        {
+          notes.map((n) => (
+            <li>
+              <a class="text-accent underline underline-offset-4" href={`${SHELL_PATH}/${n.id}/`}>
+                {n.data.title}
+              </a>
+              {n.data.summary && <span class="text-ink-muted"> - {n.data.summary}</span>}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-6"><a class="text-accent underline underline-offset-4" href="/">Back to the resume</a></p>
+    </section>
+
+    <div
+      id="shell"
+      hidden
+      data-name={site.name}
+      data-title={site.title}
+      data-email={site.contact.email}
+      class="font-mono text-sm sm:text-base border border-rule rounded p-4 min-h-[24rem]"
+    >
+      <div id="out" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <form id="prompt" class="flex gap-2 items-center mt-1">
+        <label for="cmd" class="text-accent"><span aria-hidden="true">$</span><span class="sr-only">Command</span></label>
+        <input
+          id="cmd"
+          type="text"
+          class="flex-1 min-w-0 bg-transparent text-ink border-0 p-0 font-mono"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+        />
+      </form>
+    </div>
+
+    {
+      rendered.map(({ id, data, Content }) => (
+        <template data-note={id} data-title={data.title} data-date={data.date.toISOString().slice(0, 10)}>
+          <Content />
+        </template>
+      ))
+    }
+  </main>
+</BaseLayout>
+
+<script>
+  import '../../scripts/shell';
+</script>

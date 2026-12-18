@@ -1,0 +1,25 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Footer from '../../components/Footer.astro';
+import { site, SHELL_PATH } from '../../data/site';
+import { getNotes } from '../../data/notes';
+
+export async function getStaticPaths() {
+  const notes = await getNotes();
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+
+<BaseLayout title={`${note.data.title} | ${site.name}`} description={note.data.summary} noindex>
+  <main class="mx-auto max-w-[46rem] px-6 py-10">
+    <p class="m-0 mb-6"><a class="text-accent underline underline-offset-4" href={`${SHELL_PATH}/`}>&larr; Shell</a></p>
+    <h1 class="font-sans font-extrabold tracking-tight text-3xl m-0">{note.data.title}</h1>
+    <p class="text-ink-muted mt-1 mb-6">{note.data.date.toISOString().slice(0, 10)}</p>
+    <div class="resume-copy"><Content /></div>
+  </main>
+  <Footer />
+</BaseLayout>

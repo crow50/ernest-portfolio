@@ -8,6 +8,8 @@ interface Props {
   description?: string;
   noindex?: boolean;
   jsonLd?: object;
+  /** Loads the console breadcrumb. Only the shell page sets it. */
+  hello?: boolean;
 }
 
 const {
@@ -15,6 +17,7 @@ const {
   description = site.description,
   noindex = false,
   jsonLd,
+  hello = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -51,11 +54,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       )
     }
 
-    {/* <script src="/hello.js" defer is:inline></script> once public/hello.js
-       exists. Until then the page ships no JavaScript. */}
+    {hello && <script src="/hello.js" defer is:inline />}
   </head>
 
-  <body class="bg-[--color-paper] text-[--color-ink]">
+  <body class="bg-paper text-ink">
     <slot />
   </body>
 </html>

@@ -17,14 +17,14 @@ import PrintContact from './PrintContact.astro';
     {site.name}
   </h1>
 
-  <p class="font-sans font-light text-xl sm:text-2xl text-center mt-2 mb-0 text-[--color-ink-muted] print:text-[12pt] print:mt-1">
+  <p class="font-sans font-light text-xl sm:text-2xl text-center mt-2 mb-0 text-ink-muted print:text-[12pt] print:mt-1">
     {site.title}
   </p>
 
   <PrintContact />
 
   <div
-    class="flex justify-center mt-5 pt-5 border-t border-[--color-rule] print:hidden"
+    class="flex justify-center mt-5 pt-5 border-t border-rule print:hidden"
   >
     <IconLinks />
   </div>
@@ -37,7 +37,7 @@ import PrintContact from './PrintContact.astro';
     site.lookingForWork && (
       <a
         href={`mailto:${site.contact.email}`}
-        class="print:hidden mt-6 block w-full sm:w-64 mx-auto text-center font-sans rounded py-3 border border-[--color-rule] text-[--color-ink] no-underline hover:bg-[--color-ink] hover:text-[--color-paper] transition-colors"
+        class="print:hidden mt-6 block w-full sm:w-64 mx-auto text-center font-sans rounded py-3 border border-rule text-ink no-underline hover:bg-ink hover:text-paper transition-colors"
       >
         Contact me
       </a>
