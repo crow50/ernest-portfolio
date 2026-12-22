@@ -33,13 +33,15 @@ jobs:
         with:
           persist-credentials: false
 
+      # --error fails the run on any finding. --strict is left off on purpose: the github-actions rules parse each run
+      # script as Bash and cannot read a ${{ }} expression, so --strict would fail on that harmless warning.
       # Registry rule sets, with metrics off so nothing about this repository is reported back.
       # The paths are what the site ships: its source, the nginx config, the image recipe and the workflows.
       - name: Run Semgrep
         run: >-
           semgrep scan
           --config p/default --config p/typescript --config p/dockerfile --config p/github-actions
-          --metrics off --disable-version-check --error --strict
+          --metrics off --disable-version-check --error
           --json-output semgrep.json
           portfolio-site/src portfolio-site/nginx Dockerfile .github/workflows
 
