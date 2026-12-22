@@ -23,6 +23,8 @@ USER nginx
 
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY portfolio-site/nginx/default.conf /etc/nginx/conf.d/default.conf
+# Not named .conf: nginx loads conf.d/*.conf at http level, and this file is only valid inside server and location.
+COPY portfolio-site/nginx/security-headers.inc /etc/nginx/security-headers.inc
 
 EXPOSE 8080
 
