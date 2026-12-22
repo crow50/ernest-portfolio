@@ -1,0 +1,54 @@
+name: SBOM
+
+# A software bill of materials for the image this repository ships: syft reads the built image (the nginx base,
+# its packages and the site's npm packages) and writes CycloneDX JSON, kept as a workflow artifact. It follows the
+# same trigger paths as the image build, so every change that changes the image gets a fresh inventory.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**/Dockerfile'
+      - '**/.dockerignore'
+      - 'portfolio-site/**'
+      - '.github/workflows/sbom.yml'
+  pull_request:
+    paths:
+      - '**/Dockerfile'
+      - '**/.dockerignore'
+      - 'portfolio-site/**'
+      - '.github/workflows/sbom.yml'
+  release:
+    types: [published]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  sbom:
+    name: SBOM (CycloneDX)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build the image
+        run: docker build -t ernest-portfolio:${{ github.sha }} .
+
+      - name: Generate the SBOM with syft
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          image: ernest-portfolio:${{ github.sha }}
+          format: cyclonedx-json
+          output-file: ernest-portfolio.cdx.json
+          artifact-name: ernest-portfolio-sbom.cdx.json
+          # The workflow token stays read-only, so nothing is attached to a release; the artifact is the record.
+          upload-release-assets: false
