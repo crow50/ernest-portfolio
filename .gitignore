@@ -37,3 +37,8 @@ env.bak/
 node_modules/
 dist/
 .astro/
+
+# Review screenshots (npm run screenshots)
+/screenshots/
+portfolio-site/test-results/
+portfolio-site/playwright-report/
