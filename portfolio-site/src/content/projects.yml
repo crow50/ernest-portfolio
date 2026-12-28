@@ -3,7 +3,7 @@
   project: Parallax - Provenance and Tamper-Evident Hashing for Launch Data
   role: Developer and Researcher
   duration: Fall 2026
-  url: https://github.com/StetsonMathCS/Parallax
+  url: https://github.com/crow50/Parallax-Capstone
   description: >-
     Senior capstone (CSEC 499, Stetson University), done on my own. Launch
     trackers pull from a small number of shared sources, so data that is wrong
