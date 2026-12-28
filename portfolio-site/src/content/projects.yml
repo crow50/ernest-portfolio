@@ -5,7 +5,7 @@
   duration: Fall 2026
   url: https://github.com/crow50/Parallax-Capstone
   description: >-
-    Senior capstone (CSEC 499, Stetson University), done on my own. Launch
+    Senior capstone (CSEC 499, Stetson University), Launch
     trackers pull from a small number of shared sources, so data that is wrong
     or has been altered upstream can spread to every application that reuses it.
     Parallax records what a source said and when it was retrieved. Each launch
@@ -58,7 +58,7 @@
   order: 4
   project: LibraryAssembler
   role: Developer
-  duration: December 2026 - Present
+  duration: August 2024 - Present
   url: https://github.com/crow50/libraryassembler
   description: >-
     Self-hosted library for a household's ebooks and audiobooks, in the style of
@@ -75,7 +75,7 @@
   order: 5
   project: Rocket Junkie
   role: Developer
-  duration: December 2026 - Present
+  duration: Summer 2025 - Present
   url: https://github.com/crow50/rocket-junkie
   description: >-
     Android app for watching rocket launches. It lists upcoming launches with
