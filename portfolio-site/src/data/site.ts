@@ -7,12 +7,11 @@ export const site = {
     'Senior Systems Analyst turned DevSecOps Engineer. Container scanning, SBOMs, secrets detection, and ten years automating utility infrastructure. Army veteran.',
 
   intro:
-    "I'm a DevSecOps Engineer with ten years in systems analysis, network administration, and process automation. I build self-hosted applications and treat security as part of the design: the threat model is written before the code, scanning runs in CI, and logs are written so that tampering shows. I also work on secrets scanning, container hardening, and software supply-chain analysis. I'm an Army veteran, and I'm finishing a cyber security degree at Stetson, where my senior capstone looks at how to detect altered data in launch feeds.",
+    "I'm a DevSecOps Engineer with ten years in systems analysis, network administration, and process automation. I build self-hosted applications and treat security as part of the design. Threat models interested and written before code, and scanning runs in CI such as: secrets scanning, container hardening, and software supply-chain analysis. I'm an Army veteran, and I'm finishing a cyber security degree at Stetson, where my senior capstone looks at how to detect altered data in launch feeds.",
 
   contact: {
     email: 'ernestleroybaker@gmail.com',
     location: 'DeLand, FL',
-    /** Also hardcoded in the .print-phone rule in styles/global.css. Change both. */
     phone: '719.229.7102',
   },
 
