@@ -29,7 +29,7 @@ I'm Ernest, a **DevSecOps Engineer** with 10+ years in systems analysis, adminis
 
 ## 🛠️ Skills & Tools
 
-* **DevSecOps & CI/CD:** Git, GitHub, GitHub Actions, GitHub Advanced Security, Gitleaks, Trivy, Syft, Grype, Semgrep, Bandit, Hadolint, pip-audit, OpenSSF Scorecard, Pre-commit, SBOM Generation, Threat Modeling, OWASP ASVS, CVE/CVSS Vulnerability Analysis, Applied ML for Security Scoring
+* **DevSecOps & CI/CD:** Git, GitHub, GitHub Actions, GitHub Advanced Security, Gitleaks, Trivy, Syft, Grype, Semgrep, Bandit, Hadolint, pip-audit, Pre-commit, SBOM Generation, Threat Modeling, OWASP ASVS, CVE/CVSS Vulnerability Analysis, Applied ML for Security Scoring
 * **Systems Engineering & Governance:** IT Governance, Infrastructure & Network Design, Project Management, Requirements Gathering, UAT, Digital Transformation
 * **Automation & Programming:** Python, Bash, C++, Java, SQL, YAML, Markdown, HTML
 * **Platforms, Virtualization & Cloud:** Windows Server, Linux, VMware, Proxmox, Docker, Docker Compose, Kubernetes (k3s), Cloudflare Workers, Caddy, Digital Ocean, nginx, vsftpd
@@ -51,7 +51,7 @@ I'm Ernest, a **DevSecOps Engineer** with 10+ years in systems analysis, adminis
 ### **DOOM: Self-Hosted Inventory, Built Secure by Design**
 
 * **Objective:** Build an inventory system for sites, shelves and bins, with QR and NFC labels, as a secure-coding project.
-* **What:** The threat model was written before the code, and each control traces back to a threat named in it. The audit log is hash-chained and the application's database role cannot update or delete it. The application is Flask on PostgreSQL, Redis and Caddy in Docker Compose, with TLS verified between services and ClamAV scanning uploads. CI runs Semgrep, Bandit, Gitleaks, Hadolint, pip-audit and OpenSSF Scorecard, and restores a backup into an empty database. Controls are tracked against OWASP ASVS 5.0 with the open findings listed, and no ASVS level is claimed.
+* **What:** The threat model was written before the code, and each control traces back to a threat named in it. The audit log is hash-chained and the application's database role cannot update or delete it. The application is Flask on PostgreSQL, Redis and Caddy in Docker Compose, with TLS verified between services and ClamAV scanning uploads. CI runs Semgrep, Bandit, Gitleaks, Hadolint and pip-audit, and restores a backup into an empty database. Controls are tracked against OWASP ASVS 5.0 with the open findings listed, and no ASVS level is claimed.
 * **Repo:** [DOOM](https://github.com/crow50/DOOM)
 
 ### **Plant Dashboard**
@@ -124,6 +124,8 @@ I'm Ernest, a **DevSecOps Engineer** with 10+ years in systems analysis, adminis
 * **Objective:** Add compatibility for CloudRF API clients using Python 3 while preserving Python 2 usage.
 * **What:** Refactored syntax/imports, split 2.x/3.x paths for compatibility; PR merged upstream.
 * **Merged PR:** [CloudRF #2 - Python changes](https://github.com/Cloud-RF/CloudRF-API-clients/pull/2)
+
+**AI use.** The words in my Parallax paper are my own; Claude was used for ideation, problem review, code review, research support and documentation support, as the capstone poster discloses. DOOM, Plant Dashboard, LibraryAssembler and Rocket Junkie are built with Claude Code, an AI coding agent, under the rules in each repository's `AGENTS.md` or `CLAUDE.md`. The project descriptions above were drafted with Claude Code from each repository's README and code.
 
 ---
 

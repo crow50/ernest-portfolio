@@ -5,7 +5,7 @@ import Header from '../components/Header.astro';
 import Section from '../components/Section.astro';
 import ResumeItem from '../components/ResumeItem.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { site, aiUse } from '../data/site';
 
 const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) =>
   a.data.order - b.data.order;
@@ -59,6 +59,7 @@ const jsonLd = {
           </ResumeItem>
         ))
       }
+      <p class="m-0 mt-2 text-sm text-[--color-ink-muted] print:text-[9pt]">{aiUse}</p>
     </Section>
 
     <Section title="Skills">

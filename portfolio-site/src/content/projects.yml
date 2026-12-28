@@ -34,7 +34,7 @@
     injection could add to the history but not rewrite it. The application is
     Flask on PostgreSQL, Redis and Caddy in Docker Compose, with TLS verified
     between services and ClamAV scanning uploads. CI runs Semgrep, Bandit,
-    Gitleaks, Hadolint, pip-audit and OpenSSF Scorecard, and restores a backup
+    Gitleaks, Hadolint and pip-audit, and restores a backup
     into an empty database on amd64 and arm64. Controls are tracked against
     OWASP ASVS 5.0 with the open findings listed, and no ASVS level is claimed.
 - id: plant-dashboard

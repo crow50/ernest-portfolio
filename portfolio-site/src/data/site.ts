@@ -25,5 +25,9 @@ export const site = {
   },
 } as const;
 
+/** Shown under Projects and repeated in the READMEs. Keep the three in step. */
+export const aiUse =
+  "AI use. The words in my Parallax paper are my own; Claude was used for ideation, problem review, code review, research support and documentation support, as the capstone poster discloses. DOOM, Plant Dashboard, LibraryAssembler and Rocket Junkie are built with Claude Code, an AI coding agent, under the rules in each repository's AGENTS.md or CLAUDE.md. The project descriptions on this page were drafted with Claude Code from each repository's README and code.";
+
 /** Where the shell lives. Referenced by robots.txt, _headers, and hello.js. */
 export const SHELL_PATH = '/dev';
