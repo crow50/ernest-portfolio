@@ -5,15 +5,20 @@
   duration: Fall 2026
   url: https://github.com/StetsonMathCS/Parallax
   description: >-
-    Senior capstone (CSEC 499, Stetson University), done solo. Launch trackers
-    share a few upstream feeds, so one bad or altered record can spread to all
-    of them. Parallax stores what Launch Library 2 said and when it was fetched
-    in PostgreSQL, with SHA-256 payload, content and chain hashes linking each
-    record to the one before it, and separate ingest and reader database roles.
-    Tested by deleting and editing stored records: a check of 8,189 records
-    found no mismatches on clean data, and both the removed record and the
-    altered payload were caught. It cannot detect deletion of the newest record,
-    and cross-source confidence scoring is not built.
+    Senior capstone (CSEC 499, Stetson University), done on my own. Launch
+    trackers pull from a small number of shared sources, so data that is wrong
+    or has been altered upstream can spread to every application that reuses it.
+    Parallax records what a source said and when it was retrieved. Each launch
+    record from Launch Library 2 is written to PostgreSQL with a payload hash, a
+    content hash of eight fields, and a chain hash that includes the previous
+    record's hash, so a record that has been changed or removed no longer
+    matches when the hashes are recomputed. Separate ingest and reader database
+    roles keep anyone but the admin from changing a stored row. A check of
+    8,189 stored records found no mismatches. Removing a record from the middle
+    of a chain failed its previous-hash check, and editing a payload failed its
+    payload, content and chain checks. The limitations are that deleting the
+    newest record goes unnoticed, that only eight fields count as content, and
+    that confidence scoring across sources is not built.
 - id: doom
   order: 2
   project: DOOM - Self-Hosted Inventory, Built Secure by Design
@@ -22,13 +27,16 @@
   url: https://github.com/crow50/DOOM
   description: >-
     Self-hosted inventory for sites, shelves and bins, with QR and NFC labels,
-    started as secure-coding coursework. The threat model came before the code,
-    and every control traces to a threat in it. The audit log is hash-chained
-    and the app's database role cannot update or delete it. Flask, PostgreSQL,
-    Redis and Caddy in Docker Compose, with verified TLS between services and
-    ClamAV on uploads. CI runs Semgrep, Bandit, Gitleaks, Hadolint, pip-audit,
-    OpenSSF Scorecard and a backup-and-restore drill. Tracked against OWASP ASVS
-    5.0 with open findings listed; no ASVS level is claimed.
+    built as secure-coding coursework. The threat model was written before the
+    code, and each control traces back to a threat named in it. An inventory
+    shows where someone's property is, so the audit log is hash-chained and the
+    application's database role cannot update or delete it; an attacker with SQL
+    injection could add to the history but not rewrite it. The application is
+    Flask on PostgreSQL, Redis and Caddy in Docker Compose, with TLS verified
+    between services and ClamAV scanning uploads. CI runs Semgrep, Bandit,
+    Gitleaks, Hadolint, pip-audit and OpenSSF Scorecard, and restores a backup
+    into an empty database on amd64 and arm64. Controls are tracked against
+    OWASP ASVS 5.0 with the open findings listed, and no ASVS level is claimed.
 - id: plant-dashboard
   order: 3
   project: Plant Dashboard
@@ -37,14 +45,15 @@
   url: https://github.com/crow50/Plant-Dashboard
   description: >-
     Phone-first app for tracking everything you grow, from one potted plant to a
-    food forest. An installable offline PWA in React and TypeScript that keeps
-    the garden on the device; Google Drive sync is in progress. Built-in plant
-    guides cite their sources, record toxicity for people and pets, and show
-    feeding amounts only after a person has reviewed that section. Served from
-    Cloudflare Workers with a strict CSP and Trusted Types, and the build fails
-    if a security header goes missing. CI runs lint, typecheck, tests and an
-    offline end-to-end check, with weekly Semgrep, Trivy and SBOM scans and
-    actions pinned to commit SHAs.
+    food forest. It installs as an offline PWA in React and TypeScript and keeps
+    the garden on the device, so it works without a connection; Google Drive
+    sync is in progress. The built-in plant guides list their sources, record
+    toxicity for people and pets, and show a section's feeding amounts only
+    after a person has reviewed that section, because wrong advice about a plant
+    can do harm. The app is served from Cloudflare Workers with a strict CSP and
+    Trusted Types, and the build fails if a security header is missing. CI runs
+    lint, typecheck, tests and an offline end-to-end test, with weekly Semgrep,
+    Trivy and SBOM scans and actions pinned to commit SHAs.
 - id: libraryassembler
   order: 4
   project: LibraryAssembler
@@ -53,13 +62,15 @@
   url: https://github.com/crow50/libraryassembler
   description: >-
     Self-hosted library for a household's ebooks and audiobooks, in the style of
-    Sonarr and Radarr: it organizes the files you have and finds the ones you
-    are missing. Python and Flask on SQLite, with a JSON API and an MCP server
-    in the same process. Every event is recorded on a provenance model based on
-    W3C PROV-DM, and conflicting metadata from different sources is settled by
-    truth discovery. Argon2 password hashing, CSRF protection, API rate limits,
-    and a one-time setup code for the first admin instead of a default login.
-    CI runs tests, Semgrep and Gitleaks, and builds the Docker image.
+    Sonarr and Radarr. It organizes the files that are already there and finds
+    the ones that are missing. Python and Flask on SQLite, with PostgreSQL kept
+    possible, and a JSON API and an MCP server running in the same process.
+    Every consequential event is recorded as an activity on one provenance model
+    based on W3C PROV-DM, and conflicting metadata from different sources is
+    resolved by truth discovery. Passwords are hashed with Argon2, forms are CSRF
+    protected, API requests are rate limited, and the first admin is created
+    with a one-time setup code so there is no default login. CI runs tests,
+    Semgrep and Gitleaks and builds the Docker image.
 - id: rocket-junkie
   order: 5
   project: Rocket Junkie
@@ -67,15 +78,16 @@
   duration: December 2026 - Present
   url: https://github.com/crow50/rocket-junkie
   description: >-
-    Android app for watching rocket launches: countdowns, streams, reference
-    links and an estimate of whether you can see each launch from where you
-    are, cached on the phone for offline use. Native Kotlin and Jetpack Compose,
-    reading from a Cloudflare Worker that polls Launch Library 2 and tags each
-    launch with its source and how fresh the data is. Your location and the
-    launches you follow never leave the phone. The Worker answers HTTPS only,
-    rate limits each client, closes CORS and validates requests, each rule
-    enforced by a test. CI builds the APK and runs Semgrep, Gitleaks and a
-    weekly SBOM.
+    Android app for watching rocket launches. It lists upcoming launches with
+    countdowns, streams, reference links and an estimate of whether each can be
+    seen from where the user is, and keeps them on the phone for offline use.
+    The app is native Kotlin and Jetpack Compose and reads from a Cloudflare
+    Worker that polls Launch Library 2 and stores each launch with its source and
+    how fresh the data is, which a "Why am I seeing this?" sheet shows to the
+    user. The user's location and the launches they follow stay on the phone. The
+    Worker accepts only HTTPS, rate limits each client, closes CORS and validates
+    every request, and a test enforces each of those rules. CI builds the APK and
+    runs Semgrep, Gitleaks and a weekly SBOM.
 - id: container-vulnerability-scanning-with-trivy
   project: Container Vulnerability Scanning with Trivy
   role: Developer
