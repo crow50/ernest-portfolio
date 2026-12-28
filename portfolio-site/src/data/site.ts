@@ -7,7 +7,7 @@ export const site = {
     'Senior Systems Analyst turned DevSecOps Engineer. Container scanning, SBOMs, secrets detection, and ten years automating utility infrastructure. Army veteran.',
 
   intro:
-    "I'm a DevSecOps Engineer with ten years in systems analysis, network administration, and process automation. I work on secrets scanning, container hardening, and software supply-chain analysis for the pipelines I build. I'm an Army veteran, and I'm finishing a cyber security degree at Stetson.",
+    "I'm a DevSecOps Engineer with ten years in systems analysis, network administration, and process automation. I build self-hosted applications with the security work done up front: a threat model before the code, scanning in CI, and logs that show when they've been altered. I also work on secrets scanning, container hardening, and software supply-chain analysis. I'm an Army veteran, and I'm finishing a cyber security degree at Stetson, where my senior capstone is on catching tampered data in launch feeds.",
 
   contact: {
     email: 'ernestleroybaker@gmail.com',

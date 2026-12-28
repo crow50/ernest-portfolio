@@ -1,6 +1,6 @@
 - id: devsecops-ci-cd
   skill: DevSecOps & CI/CD
-  description: Git, GitHub Actions, GitHub Advanced Security, Gitleaks, Trivy, Syft, Grype, Pre-Commit Hooks, SBOM Generation, CVE/CVSS Vulnerability Analysis, Applied ML for Security Scoring
+  description: Git, GitHub Actions, GitHub Advanced Security, Gitleaks, Trivy, Syft, Grype, Semgrep, Bandit, Hadolint, pip-audit, OpenSSF Scorecard, Pre-Commit Hooks, SBOM Generation, Threat Modeling, OWASP ASVS, CVE/CVSS Vulnerability Analysis, Applied ML for Security Scoring
 - id: systems-engineering-governance
   skill: Systems Engineering & Governance
   description: IT Governance, Infrastructure & Network Design, Project Management, Requirements Gathering, UAT, Digital Transformation
@@ -9,7 +9,7 @@
   description: Python, Bash, C++, Java, SQL, YAML, Markdown
 - id: platforms-virtualization-cloud
   skill: Platforms, Virtualization & Cloud
-  description: Linux, Windows Server, VMware, Proxmox, Docker, Kubernetes (k3s), Digital Ocean, nginx, vsftpd
+  description: Linux, Windows Server, VMware, Proxmox, Docker, Docker Compose, Kubernetes (k3s), Cloudflare Workers, Caddy, Digital Ocean, nginx, vsftpd
 - id: networking-security-tools
   skill: Networking & Security Tools
   description: nmap, Wireshark, VLANs, Subnetting, VPNs, Load Balancing, Hardware MFA (YubiKey), TCP/IP

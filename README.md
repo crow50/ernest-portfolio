@@ -3,7 +3,7 @@
 <div align="center">
 
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Ernest%20Baker-blue?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ernest-baker/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Ernest%20Baker-blue?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ernestlbaker)
 [![GitHub followers](https://img.shields.io/github/followers/crow50?label=Follow%20Me%20on%20GitHub&style=social)](https://github.com/crow50)
 
 </div>
@@ -23,16 +23,16 @@
 
 ## 👋 [Welcome to my Portfolio](https://ernestbaker.me)
 
-I'm Ernest, a **DevSecOps Engineer** with 10+ years in systems analysis, administration, and automation. I build automated infrastructure and CI/CD pipelines This repo powers my portfolio site and showcases projects demonstrating **automation, CI/CD workflows, and system reliability**.
+I'm Ernest, a **DevSecOps Engineer** with 10+ years in systems analysis, administration, and automation. I build automated infrastructure and CI/CD pipelines, and self-hosted applications with the security work done up front. This repo powers my portfolio site and shows projects covering **secure development, CI/CD workflows, and system reliability**.
 
 ---
 
 ## 🛠️ Skills & Tools
 
-* **DevSecOps & CI/CD:** Git, GitHub, GitHub Actions, GitHub Advanced Security, Gitleaks, Trivy, Syft, Grype, Pre-commit, SBOM Generation, CVE/CVSS Vulnerability Analysis, Applied ML for Security Scoring
+* **DevSecOps & CI/CD:** Git, GitHub, GitHub Actions, GitHub Advanced Security, Gitleaks, Trivy, Syft, Grype, Semgrep, Bandit, Hadolint, pip-audit, OpenSSF Scorecard, Pre-commit, SBOM Generation, Threat Modeling, OWASP ASVS, CVE/CVSS Vulnerability Analysis, Applied ML for Security Scoring
 * **Systems Engineering & Governance:** IT Governance, Infrastructure & Network Design, Project Management, Requirements Gathering, UAT, Digital Transformation
 * **Automation & Programming:** Python, Bash, C++, Java, SQL, YAML, Markdown, HTML
-* **Platforms, Virtualization & Cloud:** Windows Server, Linux, VMware, Proxmox, Docker, Kubernetes (k3s), Digital Ocean, nginx, vsftpd
+* **Platforms, Virtualization & Cloud:** Windows Server, Linux, VMware, Proxmox, Docker, Docker Compose, Kubernetes (k3s), Cloudflare Workers, Caddy, Digital Ocean, nginx, vsftpd
 * **Networking & Security Tools:** VLANs, Subnetting, VPNs, Load Balancing, Multi-Gigabit Networking, iSCSI, Ethernet, Cellular, TCP/IP, nmap, Wireshark, Hardware MFA (YubiKey)
 * **Infrastructure Automation:** Traefik, n8n, Pi-hole
 * **Database Management:** SQL Server, Oracle, MySQL, PostgreSQL
@@ -41,6 +41,36 @@ I'm Ernest, a **DevSecOps Engineer** with 10+ years in systems analysis, adminis
 ---
 
 ## 🏗️ Projects
+
+### **Parallax: Provenance and Tamper-Evident Hashing for Launch Data**
+
+* **Objective:** Senior capstone (CSEC 499, Stetson University), done solo. Launch trackers share a few upstream feeds, so one bad or altered record can spread to all of them. Detect that.
+* **What:** Ingests Launch Library 2 into PostgreSQL and keeps what the source said and when it was fetched, with SHA-256 payload, content and chain hashes linking each record to the one before it, and separate ingest and reader database roles. Tested by deleting and editing stored records: a check of 8,189 records found no mismatches on clean data, and both the removed record and the altered payload were caught. It cannot detect deletion of the newest record, and cross-source confidence scoring is not built.
+* **Repo:** [Parallax](https://github.com/StetsonMathCS/Parallax)
+
+### **DOOM: Self-Hosted Inventory, Built Secure by Design**
+
+* **Objective:** Build an inventory system for sites, shelves and bins (QR and NFC labels) as a secure-coding project.
+* **What:** Threat model written before the code, with every control traced to a threat. Hash-chained audit log the app's database role cannot update or delete. Flask, PostgreSQL, Redis and Caddy in Docker Compose with verified TLS between services and ClamAV on uploads. CI runs Semgrep, Bandit, Gitleaks, Hadolint, pip-audit, OpenSSF Scorecard and a backup-and-restore drill. Tracked against OWASP ASVS 5.0 with open findings listed; no ASVS level is claimed.
+* **Repo:** [DOOM](https://github.com/crow50/DOOM)
+
+### **Plant Dashboard**
+
+* **Objective:** A phone-first app for tracking everything you grow, from one potted plant to a food forest.
+* **What:** Installable offline PWA in React and TypeScript that keeps the garden on the device; Google Drive sync is in progress. Plant guides cite their sources, record toxicity for people and pets, and show feeding amounts only after a person has reviewed that section. Served from Cloudflare Workers with a strict CSP and Trusted Types, and the build fails if a security header goes missing. Weekly Semgrep, Trivy and SBOM scans, actions pinned to commit SHAs.
+* **Repo:** [Plant-Dashboard](https://github.com/crow50/Plant-Dashboard)
+
+### **LibraryAssembler**
+
+* **Objective:** A self-hosted library for a household's ebooks and audiobooks that organizes what you have and finds what is missing, in the style of Sonarr and Radarr.
+* **What:** Python and Flask on SQLite, with a JSON API and an MCP server in one process. Events are recorded on a provenance model based on W3C PROV-DM, and conflicting metadata is settled by truth discovery. Argon2 password hashing, CSRF protection, API rate limits, and a one-time setup code for the first admin. CI runs tests, Semgrep and Gitleaks, and builds the Docker image.
+* **Repo:** [libraryassembler](https://github.com/crow50/libraryassembler)
+
+### **Rocket Junkie**
+
+* **Objective:** An Android app that puts what you need to watch a rocket launch in one place.
+* **What:** Native Kotlin and Jetpack Compose, reading from a Cloudflare Worker that polls Launch Library 2 and tags each launch with its source and how fresh the data is. Your location and the launches you follow never leave the phone. The Worker is HTTPS only, rate limited and validates requests, each rule enforced by a test. CI builds the APK and runs Semgrep, Gitleaks and a weekly SBOM.
+* **Repo:** [rocket-junkie](https://github.com/crow50/rocket-junkie)
 
 ### **Container Vulnerability Scanning with Trivy**
 

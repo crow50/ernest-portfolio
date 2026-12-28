@@ -12,7 +12,11 @@ const byOrder = (a: { data: { order: number } }, b: { data: { order: number } })
 
 const experience = (await getCollection('experience')).sort(byOrder);
 const education = (await getCollection('education')).sort(byOrder);
-const projects = await getCollection('projects');
+// Projects with an `order` come first, in that order; the rest keep the id order they have always had.
+const projects = (await getCollection('projects')).sort(
+  (a, b) =>
+    (a.data.order ?? Infinity) - (b.data.order ?? Infinity) || a.id.localeCompare(b.id),
+);
 const skills = await getCollection('skills');
 const associations = await getCollection('associations');
 
