@@ -1,3 +1,93 @@
+- id: parallax
+  order: 1
+  project: Parallax - Provenance and Tamper-Evident Hashing for Launch Data
+  role: Developer and Researcher
+  duration: Fall 2026
+  url: https://github.com/crow50/Parallax-Capstone
+  description: >-
+    Senior capstone (CSEC 499, Stetson University), Launch
+    trackers pull from a small number of shared sources, so data that is wrong
+    or has been altered upstream can spread to every application that reuses it.
+    Parallax records what a source said and when it was retrieved. Each launch
+    record from Launch Library 2 is written to PostgreSQL with a payload hash, a
+    content hash of eight fields, and a chain hash that includes the previous
+    record's hash, so a record that has been changed or removed no longer
+    matches when the hashes are recomputed. Separate ingest and reader database
+    roles keep anyone but the admin from changing a stored row. A check of
+    8,189 stored records found no mismatches. Removing a record from the middle
+    of a chain failed its previous-hash check, and editing a payload failed its
+    payload, content and chain checks. The limitations are that deleting the
+    newest record goes unnoticed, that only eight fields count as content, and
+    that confidence scoring across sources is not built.
+- id: doom
+  order: 2
+  project: DOOM - Self-Hosted Inventory, Built Secure by Design
+  role: Developer
+  duration: September 2026 - Present
+  url: https://github.com/crow50/DOOM
+  description: >-
+    Self-hosted inventory for sites, shelves and bins, with QR and NFC labels,
+    built as secure-coding coursework. The threat model was written before the
+    code, and each control traces back to a threat named in it. An inventory
+    shows where someone's property is, so the audit log is hash-chained and the
+    application's database role cannot update or delete it; an attacker with SQL
+    injection could add to the history but not rewrite it. The application is
+    Flask on PostgreSQL, Redis and Caddy in Docker Compose, with TLS verified
+    between services and ClamAV scanning uploads. CI runs Semgrep, Bandit,
+    Gitleaks, Hadolint and pip-audit, and restores a backup
+    into an empty database on amd64 and arm64. Controls are tracked against
+    OWASP ASVS 5.0 with the open findings listed, and no ASVS level is claimed.
+- id: plant-dashboard
+  order: 3
+  project: Plant Dashboard
+  role: Developer
+  duration: April 2026 - Present
+  url: https://github.com/crow50/Plant-Dashboard
+  description: >-
+    Phone-first app for tracking everything you grow, from one potted plant to a
+    food forest. It installs as an offline PWA in React and TypeScript and keeps
+    the garden on the device, so it works without a connection; Google Drive
+    sync is in progress. The built-in plant guides list their sources, record
+    toxicity for people and pets, and show a section's feeding amounts only
+    after a person has reviewed that section, because wrong advice about a plant
+    can do harm. The app is served from Cloudflare Workers with a strict CSP and
+    Trusted Types, and the build fails if a security header is missing. CI runs
+    lint, typecheck, tests and an offline end-to-end test, with weekly Semgrep,
+    Trivy and SBOM scans and actions pinned to commit SHAs.
+- id: libraryassembler
+  order: 4
+  project: LibraryAssembler
+  role: Developer
+  duration: August 2024 - Present
+  url: https://github.com/crow50/libraryassembler
+  description: >-
+    Self-hosted library for a household's ebooks and audiobooks, in the style of
+    Sonarr and Radarr. It organizes the files that are already there and finds
+    the ones that are missing. Python and Flask on SQLite, with PostgreSQL kept
+    possible, and a JSON API and an MCP server running in the same process.
+    Every consequential event is recorded as an activity on one provenance model
+    based on W3C PROV-DM, and conflicting metadata from different sources is
+    resolved by truth discovery. Passwords are hashed with Argon2, forms are CSRF
+    protected, API requests are rate limited, and the first admin is created
+    with a one-time setup code so there is no default login. CI runs tests,
+    Semgrep and Gitleaks and builds the Docker image.
+- id: rocket-junkie
+  order: 5
+  project: Rocket Junkie
+  role: Developer
+  duration: Summer 2025 - Present
+  url: https://github.com/crow50/rocket-junkie
+  description: >-
+    Android app for watching rocket launches. It lists upcoming launches with
+    countdowns, streams, reference links and an estimate of whether each can be
+    seen from where the user is, and keeps them on the phone for offline use.
+    The app is native Kotlin and Jetpack Compose and reads from a Cloudflare
+    Worker that polls Launch Library 2 and stores each launch with its source and
+    how fresh the data is, which a "Why am I seeing this?" sheet shows to the
+    user. The user's location and the launches they follow stay on the phone. The
+    Worker accepts only HTTPS, rate limits each client, closes CORS and validates
+    every request, and a test enforces each of those rules. CI builds the APK and
+    runs Semgrep, Gitleaks and a weekly SBOM.
 - id: container-vulnerability-scanning-with-trivy
   project: Container Vulnerability Scanning with Trivy
   role: Developer

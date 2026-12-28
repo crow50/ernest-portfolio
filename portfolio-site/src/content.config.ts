@@ -42,6 +42,8 @@ const projects = defineCollection({
     duration: z.string(),
     url: optionalUrl,
     description: z.string(),
+    /** Optional. Lower numbers come first; projects without one follow, sorted by id. */
+    order: z.number().int().positive().optional(),
   }),
 });
 
