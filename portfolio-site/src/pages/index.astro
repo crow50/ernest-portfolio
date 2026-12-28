@@ -5,14 +5,18 @@ import Header from '../components/Header.astro';
 import Section from '../components/Section.astro';
 import ResumeItem from '../components/ResumeItem.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { site, aiUse } from '../data/site';
 
 const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) =>
   a.data.order - b.data.order;
 
 const experience = (await getCollection('experience')).sort(byOrder);
 const education = (await getCollection('education')).sort(byOrder);
-const projects = await getCollection('projects');
+// Projects with an `order` come first, in that order; the rest keep the id order they have always had.
+const projects = (await getCollection('projects')).sort(
+  (a, b) =>
+    (a.data.order ?? Infinity) - (b.data.order ?? Infinity) || a.id.localeCompare(b.id),
+);
 const skills = await getCollection('skills');
 const associations = await getCollection('associations');
 
@@ -55,6 +59,7 @@ const jsonLd = {
           </ResumeItem>
         ))
       }
+      <p class="m-0 mt-2 text-sm text-[--color-ink-muted] print:text-[9pt]">{aiUse}</p>
     </Section>
 
     <Section title="Skills">
