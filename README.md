@@ -44,7 +44,7 @@ I'm Ernest, a **DevSecOps Engineer** with 10+ years in systems analysis, adminis
 
 ### **Parallax: Provenance and Tamper-Evident Hashing for Launch Data**
 
-* **Objective:** Senior capstone (CSEC 499, Stetson University), done on my own. Launch trackers pull from a small number of shared sources, so data that is wrong or altered upstream can spread to every application that reuses it. The goal is to describe what a source said and when it was retrieved, and to show when a stored record has changed.
+* **Objective:** Senior capstone (CSEC 499, Stetson University) Launch trackers pull from a small number of shared sources, so data that is wrong or altered upstream can spread to every application that reuses it. The goal is to describe what a source said and when it was retrieved, and to show when a stored record has changed.
 * **What:** Each launch record from Launch Library 2 is written to PostgreSQL with a payload hash, a content hash of eight fields, and a chain hash that includes the previous record's hash. Separate ingest and reader database roles keep anyone but the admin from changing a stored row. A check of 8,189 stored records found no mismatches. Removing a record from the middle of a chain failed its previous-hash check, and editing a payload failed its payload, content and chain checks. The limitations are that deleting the newest record goes unnoticed, that only eight fields count as content, and that confidence scoring across sources is not built.
 * **Repo:** [Parallax](https://github.com/crow50/Parallax-Capstone)
 
